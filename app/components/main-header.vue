@@ -43,10 +43,6 @@ const breadcrumbOptions: Record<string, BreadcrumbItem[]> =
         icon: 'ph:note',
       },
       {
-        label: 'Редактирование',
-        icon: 'ph:pencil-line',
-      },
-      {
         label:
           notesStore.getNoteById(
             (route.params.id as string) ?? '',

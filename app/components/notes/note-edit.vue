@@ -1,7 +1,7 @@
 <template>
   <u-card variant="soft">
     <template #header>
-      <div class="flex justify-between items-center gap-1">
+      <div class="flex justify-between items-center gap-1 flex-wrap">
         <h3 v-if="mode === 'view'">
           {{ data.title }}
         </h3>
@@ -9,6 +9,7 @@
           v-else-if="mode === 'edit'"
           v-model="data.title"
           placeholder="Название списка"
+          class="min-w-20"
         />
 
         <div class="flex items-center gap-3">
