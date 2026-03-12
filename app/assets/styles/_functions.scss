@@ -1,0 +1,7 @@
+@use 'sass:math';
+
+@function fluid($min, $max, $minViewport: 320, $maxViewport: 2000) {
+  $slope: math.div($max - $min, $maxViewport - $minViewport);
+  $base: $min - $slope * $minViewport;
+  @return clamp(#{$min}px, #{$base}px + #{$slope * 100}vw, #{$max}px);
+}

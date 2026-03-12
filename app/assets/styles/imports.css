@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+@theme {
+  --ui-color-custom-blue-50: #eef6ff;
+  --ui-color-custom-blue-100: #d6eaff;
+  --ui-color-custom-blue-200: #b3d8ff;
+  --ui-color-custom-blue-300: #8ac3ff;
+  --ui-color-custom-blue-400: #6ab0f7;
+  --ui-color-custom-blue-500: #58a5ee;
+  --ui-color-custom-blue-600: #3b8edc;
+  --ui-color-custom-blue-700: #2f74b4;
+  --ui-color-custom-blue-800: #245c8f;
+  --ui-color-custom-blue-900: #1e4c75;
+  --ui-color-custom-blue-950: #123045;
+}
+
+:root {
+  --main-text-color: #1c1c1c;
+  --ui-primary: var(--ui-color-custom-blue-500, #ccc);
+}

@@ -1,0 +1,12 @@
+@use "@/assets/styles/_globals.scss" as *;
+
+html {
+  font-family: Inter, sans-serif;
+  font-size: fluid(16, 22);
+  color: var(--main-text-color);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}

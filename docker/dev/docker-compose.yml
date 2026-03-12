@@ -1,0 +1,14 @@
+services:
+  dev-simple-todo:
+    container_name: dev-simple-todo
+    build:
+      context: ../../
+      dockerfile: docker/dev/dockerfile
+    volumes:
+      - ../../:/app
+    ports:
+      - "127.0.0.1:3000:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - NODE_OPTIONS=--max_old_space_size=4096
