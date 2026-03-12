@@ -12,16 +12,36 @@
         />
 
         <div class="flex items-center gap-3">
+          <div v-if="mode === 'edit'" class="flex items-center gap-2">
+            <u-button
+              leading-icon="ph:arrow-arc-left-bold"
+              color="neutral"
+              variant="subtle"
+              :disabled="!canUndo"
+              size="sm"
+              @click="undo"
+            />
+            <u-button
+              leading-icon="ph:arrow-arc-right-bold"
+              color="neutral"
+              variant="subtle"
+              :disabled="!canRedo"
+              size="sm"
+              @click="redo"
+            />
+          </div>
+
+          <u-button
+            v-if="!props.creation && mode === 'view'"
+            leading-icon="ph:pencil-simple-line"
+            label="Изменить"
+            @click="mode = 'edit'"
+          />
           <u-tooltip
+            v-if="mode === 'edit'"
             :disabled="isValid"
             text="Нельзя оставлять пустые поля"
           >
-            <u-button
-              v-if="!props.creation && mode === 'view'"
-              leading-icon="ph:pencil-simple-line"
-              label="Изменить"
-              @click="mode = 'edit'"
-            />
             <u-button
               v-if="mode === 'edit'"
               leading-icon="ph:floppy-disk"
@@ -169,7 +189,8 @@ const checklist = computed({
   set: (xs) => (data.value.checklist = xs),
 })
 
-useHistory(checklist)
+const { undo, redo, canUndo, canRedo } =
+  useHistory(checklist)
 const {
   checkboxItems,
   checkedItems,
@@ -206,11 +227,12 @@ const actionsList = computed(() => {
 function useHistory<T>(data: Ref<T>) {
   const { ctrl_z, ctrl_shift_z, shift } = useMagicKeys()
 
-  const { undo, redo } = useDebouncedRefHistory(data, {
-    deep: true,
-    capacity: 20,
-    debounce: 100,
-  })
+  const { undo, redo, canUndo, canRedo } =
+    useDebouncedRefHistory(data, {
+      deep: true,
+      capacity: 20,
+      debounce: 100,
+    })
 
   whenever(
     () => ctrl_z?.value && !shift?.value,
@@ -220,6 +242,8 @@ function useHistory<T>(data: Ref<T>) {
     () => ctrl_shift_z?.value,
     () => redo(),
   )
+
+  return { undo, redo, canUndo, canRedo }
 }
 
 // TODO more actions

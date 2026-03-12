@@ -1,5 +1,9 @@
 <template>
-  <u-modal v-model:open="open" title="Сброс изменений" :ui="{ footer: 'justify-end' }">
+  <u-modal
+    v-model:open="open"
+    title="Сброс изменений"
+    :ui="{ footer: 'justify-end' }"
+  >
     <slot></slot>
 
     <template #body>
@@ -18,7 +22,7 @@
           color="error"
           leading-icon="ph:broom"
           label="Сбросить"
-          @click="emit('reject')"
+          @click="onReject()"
         />
       </div>
     </template>
@@ -31,4 +35,9 @@ const open = defineModel({ default: false })
 const emit = defineEmits<{
   (e: 'reject'): void
 }>()
+
+const onReject = () => {
+  emit('reject')
+  open.value = false
+}
 </script>

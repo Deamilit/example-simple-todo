@@ -1,5 +1,9 @@
 <template>
-  <u-modal v-model:open="open" title="Удаление" :ui="{ footer: 'justify-end' }">
+  <u-modal
+    v-model:open="open"
+    title="Удаление"
+    :ui="{ footer: 'justify-end' }"
+  >
     <slot></slot>
 
     <template #body>
@@ -18,7 +22,7 @@
           color="error"
           leading-icon="ph:trash"
           label="Удалить"
-          @click="emit('remove')"
+          @click="onRemove()"
         />
       </div>
     </template>
@@ -31,4 +35,9 @@ const open = defineModel({ default: false })
 const emit = defineEmits<{
   (e: 'remove'): void
 }>()
+
+const onRemove = () => {
+  emit('remove')
+  open.value = false
+}
 </script>
